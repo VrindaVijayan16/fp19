@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏫 Student Result Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    header {
+      background: indigo;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .form {
+      margin-top: 20px;
+      background: white;
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .form input, .form select, .form button {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .form button {
+      background: indigo;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .form button:hover {
+      background: #3f2c91;
+    }
+    .stats {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .result-list {
+      margin-top: 20px;
+    }
+    .card {
+      background: white;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>🏫 Student Result Manager</header>
+
+  <div class="form">
+    <input type="text" id="name" placeholder="Student Name" />
+    
+    <select id="subject">
+      <option>Math</option>
+      <option>Science</option>
+      <option>English</option>
+    </select>
+    
+    <input type="number" id="marks" placeholder="Marks (0-100)" />
+    
+    <button onclick="saveResult()">Save Result</button>
+    
+    <div class="stats">
+      Average: <span id="average">0.0</span><br>
+      Grade: <span id="grade">F</span>
+    </div>
+  </div>
+
+  <div class="result-list" id="resultList"></div>
+
+  <script>
+    const results = [];
+
+    function saveResult() {
+      const name = document.getElementById("name").value.trim();
+      const subject = document.getElementById("subject").value;
+      const marks = parseInt(document.getElementById("marks").value);
+
+      if (!name || isNaN(marks) || marks < 0 || marks > 100) {
+        alert("Enter valid student info and marks (0-100).");
+        return;
+      }
+
+      results.push({ name, subject, marks });
+
+      document.getElementById("name").value = "";
+      document.getElementById("marks").value = "";
+
+      renderResults();
+    }
+
+    function renderResults() {
+      const resultList = document.getElementById("resultList");
+      resultList.innerHTML = "";
+
+      results.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<strong>${r.name}</strong><br>${r.subject} - ${r.marks}`;
+        resultList.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      if (results.length === 0) {
+        document.getElementById("average").textContent = "0.0";
+        document.getElementById("grade").textContent = "F";
+        return;
+      }
+
+      const avg = results.reduce((a, b) => a + b.marks, 0) / results.length;
+      document.getElementById("average").textContent = avg.toFixed(1);
+      document.getElementById("grade").textContent = getGrade(avg);
+    }
+
+    function getGrade(avg) {
+      if (avg >= 90) return "A+";
+      if (avg >= 80) return "A";
+      if (avg >= 70) return "B";
+      if (avg >= 60) return "C";
+      if (avg >= 50) return "D";
+      return "F";
+    }
+  </script>
+
+</body>
+</html>
